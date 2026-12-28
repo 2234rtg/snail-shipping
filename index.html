@@ -2453,14 +2453,14 @@ const rankOf=(v,q)=>RANK.find(x=>v>=x[1]*RMUL[q])||RANK[3];
 function playDaily(){setMode('daily');let sd=hash('pick'+today())%2147483645+1;newPick(()=>(sd=sd*16807%2147483647)/2147483647);day=6;total=0;ups={};startDay()}
 let shareText='';
 // 公開したらゲームのURLをここに入れると、共有の文章に付きます
-const SHARE_URL='';
+const SHARE_URL='https://2234rtg.github.io/snail-shipping/';
 function dailyEnd(){
   const d=daily.now,first=daily.last!==d,v=Math.max(0,sales),old=daily.d===d?daily.b||0:0,rk=rankOf(v,rule)[0];let gain=0;
   if(first){const y=new Date(d+'T12:00');y.setDate(y.getDate()-1);daily.streak=daily.last===day2(y)?(daily.streak||0)+1:1;daily.last=d;gain=10000+Math.min(10,daily.streak-1)*1000;wallet+=gain;tally('daily');top1('streak',daily.streak);note('dayq');bank()}
   const cakeNow=(stat.daily||0)>=3&&!un.cake;if(cakeNow){un.cake=true;saveGuest()}
   daily.d=d;daily.b=Math.max(old,v);try{localStorage.setItem('snail-daily',JSON.stringify(daily))}catch(e){}award(1);
   const mk={perfect:'🟩',good:'🟨',ok:'🟧',wrong:'🟥',own:'🐢',egg:'🥚'};let grid='';shipped.forEach((s,i)=>{grid+=(i&&i%8===0?'\n':'')+(s.sp==='egg'?mk.egg:mk[s.grade]||'⬛')});
-  shareText=T('カタツムリ')+(lang==='en'?' ':'')+L('出荷場 日替わり ')+d.slice(5).replace('-','/')+'\n'+L(RULES[rule][0])+'\n'+yen(v)+'  '+L('ランク'+rk)+'  '+L('最大 '+maxCombo+'コンボ')+'\n'+grid+'\n'+(SHARE_URL||L('#カタツムリ出荷場'));
+  shareText=T('カタツムリ')+(lang==='en'?' ':'')+L('出荷場 日替わり ')+d.slice(5).replace('-','/')+'\n'+L(RULES[rule][0])+'\n'+yen(v)+'  '+L('ランク'+rk)+'  '+L('最大 '+maxCombo+'コンボ')+'\n'+grid+'\n'+L('#カタツムリ出荷場')+(SHARE_URL?'\n'+SHARE_URL:'');
   v>=goal?sfx.win():sfx.good();
   modal(L('<h2>日替わりチャレンジ</h2>')+`<p>${d.slice(5).replace('-','/')}　${L(RULES[rule][0])}</p><p class="rank">${rk}</p><p class="pop big">${yen(v)}</p><p class="st"><span>${L('きょうのベスト ')+yen(daily.b)}</span><span>${L('最大 '+maxCombo+'コンボ')}</span><span>${L(daily.streak+'日連続')}</span></p>${cakeNow?`<p><b>${L('かくしスキン「ケーキ」解放！')}</b></p>`:''}${gain?`<p><b>${L('参加のごほうび +')+yen(gain)}</b></p>`:''}<textarea id="stext" class="share" readonly aria-label="${L('共有する文章')}"></textarea><button class="go" id="copy">${L('結果をコピー')}</button><br><a class="lk" id="xlink" rel="noopener" target="_blank">${L('Xに投稿')}</a><button class="sub" id="redo">${L('もう一度挑戦')}</button><button class="sub" id="home">${L('タイトルへ')}</button>`,1);
   $('stext').value=shareText;$('xlink').href='https://x.com/intent/post?text='+encodeURIComponent(shareText);if(v>=goal)confetti(50);
